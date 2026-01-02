@@ -1,0 +1,7 @@
+com\github\tejaslamba2006\jumphotbarshuffle\JumpHotbarShuffle.class
+com\github\tejaslamba2006\jumphotbarshuffle\managers\ShuffleManager$ShuffleMode.class
+com\github\tejaslamba2006\jumphotbarshuffle\commands\JumpHotbarShuffleCommand.class
+com\github\tejaslamba2006\jumphotbarshuffle\listeners\JumpListener.class
+com\github\tejaslamba2006\jumphotbarshuffle\utils\PluginAdvertiser.class
+com\github\tejaslamba2006\jumphotbarshuffle\utils\PluginAdvertiser$PluginAdvertiserListener.class
+com\github\tejaslamba2006\jumphotbarshuffle\managers\ShuffleManager.class

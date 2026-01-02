@@ -1,0 +1,25 @@
+name: JumpHotbarShuffle
+version: ${project.version}
+main: com.github.tejaslamba2006.jumphotbarshuffle.JumpHotbarShuffle
+api-version: "1.21"
+authors: [TejasLamba2006]
+description: Shuffles your hotbar or inventory every time you jump - chaotic fun!
+website: https://github.com/TejasLamba2006/JumpHotbarShuffle
+
+commands:
+  jumphotbarshuffle:
+    description: Main command for JumpHotbarShuffle
+    usage: /<command> <toggle|start|stop|mode|reload>
+    aliases: [jhs, jumpshuffle, hotbarshuffle]
+    permission: jumphotbarshuffle.admin
+
+permissions:
+  jumphotbarshuffle.admin:
+    description: Access to all admin commands
+    default: op
+  jumphotbarshuffle.use:
+    description: Be affected by the shuffle
+    default: true
+  jumphotbarshuffle.bypass:
+    description: Bypass the shuffle effect
+    default: op
