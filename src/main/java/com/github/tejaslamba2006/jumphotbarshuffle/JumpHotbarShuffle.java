@@ -19,29 +19,22 @@ public class JumpHotbarShuffle extends JavaPlugin {
     public void onEnable() {
         instance = this;
 
-        // Save default config
         saveDefaultConfig();
 
-        // Initialize MiniMessage
         miniMessage = MiniMessage.miniMessage();
 
-        // Initialize managers
         shuffleManager = new ShuffleManager(this);
 
-        // Register commands
         JumpHotbarShuffleCommand mainCommand = new JumpHotbarShuffleCommand(this);
         getCommand("jumphotbarshuffle").setExecutor(mainCommand);
         getCommand("jumphotbarshuffle").setTabCompleter(mainCommand);
 
-        // Register listeners
         getServer().getPluginManager().registerEvents(new JumpListener(this), this);
 
-        // Show advertisement
         if (getConfig().getBoolean("show-advertisement", true)) {
             PluginAdvertiser.showEnableMessage(this);
         }
 
-        // Log status
         boolean enabled = getConfig().getBoolean("enabled", false);
         String mode = getConfig().getString("shuffle-mode", "HOTBAR");
         getLogger()
@@ -53,31 +46,19 @@ public class JumpHotbarShuffle extends JavaPlugin {
         getLogger().info("JumpHotbarShuffle disabled!");
     }
 
-    /**
-     * Get plugin instance
-     */
     public static JumpHotbarShuffle getInstance() {
         return instance;
     }
 
-    /**
-     * Get shuffle manager
-     */
     public ShuffleManager getShuffleManager() {
         return shuffleManager;
     }
 
-    /**
-     * Reload configuration
-     */
     public void reload() {
         reloadConfig();
         shuffleManager.reload();
     }
 
-    /**
-     * Colorize text with legacy color codes and MiniMessage
-     */
     public Component colorize(String text) {
         if (text == null || text.isEmpty()) {
             return Component.empty();
@@ -92,9 +73,6 @@ public class JumpHotbarShuffle extends JavaPlugin {
         return LegacyComponentSerializer.legacySection().deserialize(legacyText);
     }
 
-    /**
-     * Get a message from config with prefix
-     */
     public Component getMessage(String key, String... replacements) {
         String prefix = getConfig().getString("messages.prefix", "&8[&d&lJHS&8] &7");
         String message = getConfig().getString("messages." + key, key);

@@ -8,9 +8,6 @@ import org.bukkit.inventory.PlayerInventory;
 
 import java.util.*;
 
-/**
- * Manages the inventory shuffling mechanics
- */
 public class ShuffleManager {
 
     private final JumpHotbarShuffle plugin;
@@ -33,9 +30,6 @@ public class ShuffleManager {
         loadConfig();
     }
 
-    /**
-     * Load configuration
-     */
     private void loadConfig() {
         enabled = plugin.getConfig().getBoolean("enabled", false);
 
@@ -48,16 +42,10 @@ public class ShuffleManager {
         }
     }
 
-    /**
-     * Check if shuffling is enabled
-     */
     public boolean isEnabled() {
         return enabled;
     }
 
-    /**
-     * Enable/disable shuffling
-     */
     public void setEnabled(boolean enabled) {
         this.enabled = enabled;
 
@@ -70,80 +58,55 @@ public class ShuffleManager {
         }
     }
 
-    /**
-     * Toggle enabled state
-     */
     public boolean toggle() {
         setEnabled(!enabled);
         return enabled;
     }
 
-    /**
-     * Get current shuffle mode
-     */
     public ShuffleMode getMode() {
         return mode;
     }
 
-    /**
-     * Set shuffle mode
-     */
     public void setMode(ShuffleMode mode) {
         this.mode = mode;
     }
 
-    /**
-     * Shuffle a player's inventory based on current mode
-     */
     public void shuffle(Player player) {
-        // Check if enabled
         if (!enabled)
             return;
 
-        // Check bypass permission
         if (player.hasPermission("jumphotbarshuffle.bypass"))
             return;
 
-        // Check world
         if (!isWorldEnabled(player.getWorld()))
             return;
 
-        // Check cooldown
         if (isOnCooldown(player))
             return;
 
-        // Apply cooldown
         applyCooldown(player);
 
-        // Perform shuffle based on mode
         switch (mode) {
             case HOTBAR -> shuffleHotbar(player);
             case INVENTORY -> shuffleInventory(player);
             case BOTH -> shuffleBoth(player);
         }
 
-        // Visual effects
         playEffects(player);
     }
 
-    /**
-     * Shuffle only the hotbar (slots 0-8)
-     */
     private void shuffleHotbar(Player player) {
         PlayerInventory inv = player.getInventory();
         List<Integer> slots = new ArrayList<>();
 
-        // Get shuffleable slots (0-8 is hotbar)
         int heldSlot = inv.getHeldItemSlot();
         boolean protectHeld = plugin.getConfig().getBoolean("protection.protect-held-item", false);
         Set<Material> protectedItems = getProtectedItems();
 
         for (int i = 0; i <= 8; i++) {
-            // Skip held item if protected
             if (protectHeld && i == heldSlot)
                 continue;
 
-            // Skip protected items
             ItemStack item = inv.getItem(i);
             if (item != null && protectedItems.contains(item.getType()))
                 continue;
@@ -151,13 +114,9 @@ public class ShuffleManager {
             slots.add(i);
         }
 
-        // Shuffle the slots
         shuffleSlots(inv, slots);
     }
 
-    /**
-     * Shuffle entire inventory (slots 0-35, excluding armor and off-hand)
-     */
     private void shuffleInventory(Player player) {
         PlayerInventory inv = player.getInventory();
         List<Integer> slots = new ArrayList<>();
@@ -166,7 +125,6 @@ public class ShuffleManager {
         boolean protectHeld = plugin.getConfig().getBoolean("protection.protect-held-item", false);
         Set<Material> protectedItems = getProtectedItems();
 
-        // Main inventory is slots 0-35 (0-8 hotbar, 9-35 main)
         for (int i = 0; i <= 35; i++) {
             if (protectHeld && i == heldSlot)
                 continue;
@@ -181,39 +139,26 @@ public class ShuffleManager {
         shuffleSlots(inv, slots);
     }
 
-    /**
-     * Shuffle both hotbar and inventory
-     */
     private void shuffleBoth(Player player) {
-        // Same as shuffleInventory - shuffles all main slots
         shuffleInventory(player);
     }
 
-    /**
-     * Shuffle items in the given slots
-     */
     private void shuffleSlots(PlayerInventory inv, List<Integer> slots) {
         if (slots.size() < 2)
             return;
 
-        // Get items from slots
         List<ItemStack> items = new ArrayList<>();
         for (int slot : slots) {
             items.add(inv.getItem(slot));
         }
 
-        // Shuffle items
         Collections.shuffle(items, random);
 
-        // Put items back
         for (int i = 0; i < slots.size(); i++) {
             inv.setItem(slots.get(i), items.get(i));
         }
     }
 
-    /**
-     * Get set of protected item materials
-     */
     private Set<Material> getProtectedItems() {
         Set<Material> protected_items = new HashSet<>();
         List<String> protectedList = plugin.getConfig().getStringList("protection.protected-items");
@@ -230,17 +175,11 @@ public class ShuffleManager {
         return protected_items;
     }
 
-    /**
-     * Check if world is enabled
-     */
     private boolean isWorldEnabled(World world) {
         boolean defaultEnabled = plugin.getConfig().getBoolean("worlds.default", true);
         return plugin.getConfig().getBoolean("worlds." + world.getName(), defaultEnabled);
     }
 
-    /**
-     * Check if player is on cooldown
-     */
     private boolean isOnCooldown(Player player) {
         Long cooldownEnd = cooldowns.get(player.getUniqueId());
         if (cooldownEnd == null)
@@ -248,20 +187,13 @@ public class ShuffleManager {
         return System.currentTimeMillis() < cooldownEnd;
     }
 
-    /**
-     * Apply cooldown to player
-     */
     private void applyCooldown(Player player) {
         int cooldownTicks = plugin.getConfig().getInt("shuffle.cooldown", 5);
         long cooldownMs = cooldownTicks * 50L; // Convert ticks to milliseconds
         cooldowns.put(player.getUniqueId(), System.currentTimeMillis() + cooldownMs);
     }
 
-    /**
-     * Play shuffle effects
-     */
     private void playEffects(Player player) {
-        // Sound
         if (plugin.getConfig().getBoolean("shuffle.sound.enabled", true)) {
             String soundName = plugin.getConfig().getString("shuffle.sound.type", "ENTITY_SHULKER_TELEPORT");
             float volume = (float) plugin.getConfig().getDouble("shuffle.sound.volume", 0.5);
@@ -275,7 +207,6 @@ public class ShuffleManager {
             }
         }
 
-        // Particles
         if (plugin.getConfig().getBoolean("shuffle.particles.enabled", true)) {
             String particleType = plugin.getConfig().getString("shuffle.particles.type", "ENCHANT");
             int count = plugin.getConfig().getInt("shuffle.particles.count", 15);
@@ -290,9 +221,6 @@ public class ShuffleManager {
         }
     }
 
-    /**
-     * Show title to all players
-     */
     private void showTitleToAll() {
         String mainTitle = plugin.getConfig().getString("game.title.main", "&c&lJUMP SHUFFLE");
         String subTitle = plugin.getConfig().getString("game.title.sub", "&7Every jump shuffles your hotbar!");
@@ -311,9 +239,6 @@ public class ShuffleManager {
         }
     }
 
-    /**
-     * Reload manager configuration
-     */
     public void reload() {
         loadConfig();
     }

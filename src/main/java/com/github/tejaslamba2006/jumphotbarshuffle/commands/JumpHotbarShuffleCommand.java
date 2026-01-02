@@ -12,9 +12,6 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.stream.Collectors;
 
-/**
- * Main command handler for JumpHotbarShuffle
- */
 public class JumpHotbarShuffleCommand implements CommandExecutor, TabCompleter {
 
     private final JumpHotbarShuffle plugin;
@@ -51,16 +48,10 @@ public class JumpHotbarShuffleCommand implements CommandExecutor, TabCompleter {
         return true;
     }
 
-    /**
-     * Toggle shuffle on/off
-     */
     private void handleToggle(CommandSender sender) {
         plugin.getShuffleManager().toggle();
     }
 
-    /**
-     * Enable shuffling
-     */
     private void handleStart(CommandSender sender) {
         if (plugin.getShuffleManager().isEnabled()) {
             sender.sendMessage(plugin.getMessage("already-enabled"));
@@ -69,9 +60,6 @@ public class JumpHotbarShuffleCommand implements CommandExecutor, TabCompleter {
         plugin.getShuffleManager().setEnabled(true);
     }
 
-    /**
-     * Disable shuffling
-     */
     private void handleStop(CommandSender sender) {
         if (!plugin.getShuffleManager().isEnabled()) {
             sender.sendMessage(plugin.getMessage("already-disabled"));
@@ -80,12 +68,8 @@ public class JumpHotbarShuffleCommand implements CommandExecutor, TabCompleter {
         plugin.getShuffleManager().setEnabled(false);
     }
 
-    /**
-     * Set or view shuffle mode
-     */
     private void handleMode(CommandSender sender, String[] args) {
         if (args.length < 2) {
-            // Show current mode
             sender.sendMessage(plugin.getMessage("mode-current",
                     "{mode}", plugin.getShuffleManager().getMode().name()));
             return;
@@ -101,9 +85,6 @@ public class JumpHotbarShuffleCommand implements CommandExecutor, TabCompleter {
         }
     }
 
-    /**
-     * Show current status
-     */
     private void handleStatus(CommandSender sender) {
         boolean enabled = plugin.getShuffleManager().isEnabled();
         String mode = plugin.getShuffleManager().getMode().name();
@@ -114,17 +95,11 @@ public class JumpHotbarShuffleCommand implements CommandExecutor, TabCompleter {
         sender.sendMessage(plugin.colorize("&8&m-----------------------------------------"));
     }
 
-    /**
-     * Reload configuration
-     */
     private void handleReload(CommandSender sender) {
         plugin.reload();
         sender.sendMessage(plugin.getMessage("reload"));
     }
 
-    /**
-     * Send help message
-     */
     private void sendHelp(CommandSender sender) {
         sender.sendMessage(plugin.colorize("&8&m----------&r &d&lJumpHotbarShuffle &8&m----------"));
         sender.sendMessage(plugin.colorize("&d/jhs toggle &8- &7Toggle shuffle on/off"));
