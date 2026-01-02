@@ -24,21 +24,21 @@ shuffle:
     type: ENTITY_SHULKER_TELEPORT
     volume: 0.5
     pitch: 1.2
-  
+
   # Show particles when shuffling
   particles:
     enabled: true
     type: ENCHANT
     count: 15
-  
+
   # Cooldown between shuffles in ticks (20 ticks = 1 second)
   # Prevents spam when bunny hopping
   cooldown: 5
-  
+
   # Only trigger on actual jumps (not when falling/climbing)
   # If true, player must be on ground before jumping
   require-ground-start: true
-  
+
   # Minimum Y velocity to count as a jump
   min-jump-velocity: 0.3
 
@@ -48,13 +48,13 @@ shuffle:
 protection:
   # Don't shuffle armor slots
   protect-armor: true
-  
+
   # Don't shuffle off-hand slot
   protect-offhand: true
-  
+
   # Don't shuffle currently held slot (main hand)
   protect-held-item: false
-  
+
   # Items that will never be moved (by material name)
   protected-items:
     - TOTEM_OF_UNDYING
@@ -68,13 +68,13 @@ protection:
 triggers:
   # Trigger on regular jumps
   on-jump: true
-  
+
   # Trigger when using wind charges (1.21+)
   on-wind-charge: true
-  
+
   # Trigger when using riptide trident
   on-riptide: false
-  
+
   # Trigger when bouncing on slime/bed
   on-bounce: false
 
@@ -85,7 +85,7 @@ worlds:
   # Enable/disable per world
   # If a world is not listed, it uses 'default' value
   default: true
-  
+
   # Specific world overrides
   # world: true
   # world_nether: false
@@ -97,10 +97,10 @@ worlds:
 game:
   # Broadcast when shuffle is enabled/disabled
   broadcast-toggle: true
-  
+
   # Show title to players when shuffle starts
   show-title-on-start: true
-  
+
   # Title settings
   title:
     main: "&c&lJUMP SHUFFLE"

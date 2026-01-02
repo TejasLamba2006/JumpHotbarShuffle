@@ -53,7 +53,7 @@ Simple concept: jump, and your items move around. That sword you were holding? C
 
 ## Support
 
-Discord: https://discord.gg/7fQPG4Grwt
+Discord: <https://discord.gg/7fQPG4Grwt>
 
 ## Requirements
 

@@ -16,27 +16,27 @@ import java.util.stream.Collectors;
  * Main command handler for JumpHotbarShuffle
  */
 public class JumpHotbarShuffleCommand implements CommandExecutor, TabCompleter {
-    
+
     private final JumpHotbarShuffle plugin;
-    
+
     public JumpHotbarShuffleCommand(JumpHotbarShuffle plugin) {
         this.plugin = plugin;
     }
-    
+
     @Override
     public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
         if (!sender.hasPermission("jumphotbarshuffle.admin")) {
             sender.sendMessage(plugin.getMessage("no-permission"));
             return true;
         }
-        
+
         if (args.length == 0) {
             sendHelp(sender);
             return true;
         }
-        
+
         String subCommand = args[0].toLowerCase();
-        
+
         switch (subCommand) {
             case "toggle" -> handleToggle(sender);
             case "start", "enable", "on" -> handleStart(sender);
@@ -47,17 +47,17 @@ public class JumpHotbarShuffleCommand implements CommandExecutor, TabCompleter {
             case "help" -> sendHelp(sender);
             default -> sendHelp(sender);
         }
-        
+
         return true;
     }
-    
+
     /**
      * Toggle shuffle on/off
      */
     private void handleToggle(CommandSender sender) {
         plugin.getShuffleManager().toggle();
     }
-    
+
     /**
      * Enable shuffling
      */
@@ -68,7 +68,7 @@ public class JumpHotbarShuffleCommand implements CommandExecutor, TabCompleter {
         }
         plugin.getShuffleManager().setEnabled(true);
     }
-    
+
     /**
      * Disable shuffling
      */
@@ -79,18 +79,18 @@ public class JumpHotbarShuffleCommand implements CommandExecutor, TabCompleter {
         }
         plugin.getShuffleManager().setEnabled(false);
     }
-    
+
     /**
      * Set or view shuffle mode
      */
     private void handleMode(CommandSender sender, String[] args) {
         if (args.length < 2) {
             // Show current mode
-            sender.sendMessage(plugin.getMessage("mode-current", 
-                "{mode}", plugin.getShuffleManager().getMode().name()));
+            sender.sendMessage(plugin.getMessage("mode-current",
+                    "{mode}", plugin.getShuffleManager().getMode().name()));
             return;
         }
-        
+
         String modeStr = args[1].toUpperCase();
         try {
             ShuffleManager.ShuffleMode mode = ShuffleManager.ShuffleMode.valueOf(modeStr);
@@ -100,20 +100,20 @@ public class JumpHotbarShuffleCommand implements CommandExecutor, TabCompleter {
             sender.sendMessage(plugin.getMessage("invalid-mode"));
         }
     }
-    
+
     /**
      * Show current status
      */
     private void handleStatus(CommandSender sender) {
         boolean enabled = plugin.getShuffleManager().isEnabled();
         String mode = plugin.getShuffleManager().getMode().name();
-        
+
         sender.sendMessage(plugin.colorize("&8&m----------&r &d&lJumpHotbarShuffle &8&m----------"));
         sender.sendMessage(plugin.colorize("&7Status: " + (enabled ? "&aENABLED" : "&cDISABLED")));
         sender.sendMessage(plugin.colorize("&7Mode: &f" + mode));
         sender.sendMessage(plugin.colorize("&8&m-----------------------------------------"));
     }
-    
+
     /**
      * Reload configuration
      */
@@ -121,7 +121,7 @@ public class JumpHotbarShuffleCommand implements CommandExecutor, TabCompleter {
         plugin.reload();
         sender.sendMessage(plugin.getMessage("reload"));
     }
-    
+
     /**
      * Send help message
      */
@@ -136,29 +136,29 @@ public class JumpHotbarShuffleCommand implements CommandExecutor, TabCompleter {
         sender.sendMessage(plugin.colorize("&d/jhs reload &8- &7Reload configuration"));
         sender.sendMessage(plugin.colorize("&8&m-----------------------------------------"));
     }
-    
+
     @Override
     public List<String> onTabComplete(CommandSender sender, Command command, String label, String[] args) {
         List<String> completions = new ArrayList<>();
-        
+
         if (args.length == 1) {
             completions = Arrays.asList("toggle", "start", "stop", "mode", "status", "reload", "help");
             return filter(completions, args[0]);
         }
-        
+
         if (args.length == 2 && args[0].equalsIgnoreCase("mode")) {
             completions = Arrays.stream(ShuffleManager.ShuffleMode.values())
-                .map(Enum::name)
-                .collect(Collectors.toList());
+                    .map(Enum::name)
+                    .collect(Collectors.toList());
             return filter(completions, args[1]);
         }
-        
+
         return completions;
     }
-    
+
     private List<String> filter(List<String> list, String prefix) {
         return list.stream()
-            .filter(s -> s.toLowerCase().startsWith(prefix.toLowerCase()))
-            .collect(Collectors.toList());
+                .filter(s -> s.toLowerCase().startsWith(prefix.toLowerCase()))
+                .collect(Collectors.toList());
     }
 }
